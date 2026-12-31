@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>Siren share video source</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<style>*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;background:#00021A;color:#E0FFF7;font-family:"DM Sans",sans-serif;position:relative}
+#glow{position:absolute;inset:200px 0 0;background:radial-gradient(60% 80% at 50% 0,#0B1C4C,#050A2B 55%,#00021A)}canvas,#j{position:absolute;inset:0}
+h1{position:absolute;left:52px;top:34px;font-size:78px;line-height:80px;letter-spacing:-.027em;font-weight:600}h1 span{display:block;overflow:hidden;height:92px;margin-bottom:-12px}h1 i{display:block;font-style:normal}
+#logo{position:absolute;right:52px;top:134px;height:58px}#pill{position:absolute;left:50%;transform:translateX(-50%);top:214px;background:#E0FFF7;color:#00021A;font-weight:650;font-size:23px;padding:8px 24px;border-radius:40px;white-space:nowrap}
+.p{position:absolute;width:400px;top:0;text-align:center}.p img{position:absolute;left:90px;width:220px;transform-origin:50% 25%;-webkit-mask-image:linear-gradient(#000 55%,transparent 98%)}.p s{position:absolute;left:20px;top:215px;width:360px;height:300px;background:radial-gradient(closest-side,rgba(0,255,187,.34),transparent)}
+.a{position:absolute;top:436px;width:400px;font-size:88px;line-height:1;font-weight:600;letter-spacing:-.04em;color:#00FFBB;text-shadow:0 0 18px #00021A}.n{position:absolute;top:524px;width:400px;font-size:25px;font-weight:600;text-shadow:0 0 10px #00021A}
+#bar{position:absolute;left:0;right:0;bottom:0;height:62px;border-top:1px solid #26305F;background:#00021A;display:flex}#bar b{flex:1;display:grid;place-items:center;font-size:24px;font-weight:600;border-left:1px solid #26305F}</style>
+<div id="glow"></div><canvas width="1200" height="630"></canvas><div id="j"></div><h1><span><i>Know exactly who to pay,</i></span><span><i>how much &amp; why.</i></span></h1><img id="logo" src="../logo.svg" alt=""><div id="pill">One sale, $120 to share</div><div id="bar"><b>By activity</b><b>Even split</b><b>Last touch</b><b>First touch</b><b>Top score</b></div>
+<script>
+const X=[0,400,800],Y=[238,262,232],N=['Maya','Devon','Priya'],F=['a','b','c'],J=document.getElementById('j'),c=document.querySelector('canvas').getContext('2d');
+J.innerHTML=X.map((x,i)=>`<div class="p" style="left:${x}px"><s></s><img src="../img/jelly-${F[i]}.webp" style="top:${Y[i]}px"><div class="a"></div><div class="n">${N[i]}</div></div>`).join('');
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const EV=[{t:1.5,r:0,v:[72,36,12]},{t:3.5,r:2,v:[0,0,120]},{t:5.4,r:0,v:[72,36,12]}];EV.forEach(e=>{e.q=[];e.v.forEach((v,i)=>{for(let k=0;k<v/3;k++)e.q.push({i,d:rnd()*.7,x:(rnd()-.5)*46,y:(rnd()-.5)*34,s:1.8+rnd()*2.4})})});
+const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>1-(1-cl(x))**3,lit=v=>v?.42+.58*Math.sqrt(v/120):0,ps=[...document.querySelectorAll('.p')],hs=[...document.querySelectorAll('h1 i')],bs=[...document.querySelectorAll('#bar b')];
+const T=X.map((x,i)=>[x+200,Y[i]+92]),O=[600,258],bz=(q,k)=>{const m=[q[0]*.75+150,262],a=1-k;return[a*a*O[0]+2*a*k*m[0]+k*k*q[0],a*a*O[1]+2*a*k*m[1]+k*k*q[1]]};
+window.render=t=>{hs.forEach((h,i)=>h.style.transform=`translate3d(0,${(1-ez((t-.1-i*.1)/.8))*110}%,0)`);document.getElementById('logo').style.opacity=cl((t-.5)/.3);document.getElementById('pill').style.opacity=cl((t-.9)/.25);document.getElementById('bar').style.transform=`translate3d(0,${(1-ez((t-.7)/.6))*64}px,0)`;
+ let e=-1;EV.forEach((x,i)=>{if(t>=x.t)e=i});const prev=e>0?EV[e-1].v:[0,0,0],E=EV[e];
+ ps.forEach((p,i)=>{const k=E?ez((t-E.t-.45)/.75):0,v=E?prev[i]+(E.v[i]-prev[i])*k:0,l=E?lit(prev[i])+(lit(E.v[i])-lit(prev[i]))*k:0,im=p.children[1];
+  im.style.opacity=cl((t-.3)/.8)*(.24+.76*l);im.style.transform=`translate3d(0,${Math.sin(t*.7+i*2)*7}px,0) rotate(${Math.sin(t*.6+i)*1.4}deg) scale(${.84+.2*l})`;p.children[0].style.opacity=l;
+  p.children[2].textContent='$'+Math.round(v);p.children[2].style.color=(E&&k>.6?E.v[i]:v>.5)?'#00FFBB':'#8093BD';p.children[2].style.opacity=p.children[3].style.opacity=cl((t-1)/.3)});
+ bs.forEach((b,i)=>{const on=E&&E.r==i?cl((t-E.t+0)/.2):0;b.style.background=`rgba(0,255,187,${on})`;b.style.color=on>.5?'#00021A':'#E0FFF7'});
+ c.clearRect(0,0,1200,630);if(!E)return;const dt=t-E.t;T.forEach((q,i)=>{if(!E.v[i])return;const g=ez(dt/.9);c.beginPath();for(let k=0;k<=g;k+=.01){const p=bz(q,k);k?c.lineTo(...p):c.moveTo(...p)}c.strokeStyle=`rgba(0,255,187,${.16+.34*E.v[i]/120})`;c.lineWidth=1+7*E.v[i]/120;c.lineCap='round';c.stroke()});
+ E.q.forEach(a=>{const k=(dt-a.d)/.95;if(k<0||k>1)return;const p=bz(T[a.i],1-(1-k)**2),s=Math.sin(k*3.14);c.beginPath();c.arc(p[0]+a.x*s,p[1]+a.y*s,a.s,0,7);c.fillStyle=`rgba(214,255,243,${Math.min(1,k*8)*(.95-.95*k**4)})`;c.fill()})};render(8);
+</script>

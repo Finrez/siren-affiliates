@@ -26,7 +26,7 @@ Panorama stack (headline over a wide scene, rule picker docked below), then a pa
 
 ## Audit summary (checked Dec 31, 2026)
 
-1. The homepage claims "50+ integrations." The Features page says seven native ones plus WordPress core.
+1. The homepage claims "50+ integrations." The Integrations page lists 27 entries, including catch-alls like "anything with an API."
 2. The strongest proof (five credit splits, stacking, live dollar math) is only on the Features page.
 3. "Never takes a cut" appears only in the Pricing page FAQ.
 4. The homepage says "two ways to run it." Pricing sells three editions. No prices on the homepage.
@@ -46,7 +46,7 @@ Panorama stack (headline over a wide scene, rule picker docked below), then a pa
 ## Before launch
 
 - Export the artwork and product screens from Siren's masters. The files in `img/` were captured from the live site.
-- Confirm plan prices, the integration list and the 5.0 WordPress.org rating.
+- Confirm plan prices, what Full-Service includes, the integration list and the 5.0 WordPress.org rating.
 - Replace `https://siren-affiliates.vercel.app` with the real domain in `index.html`.
 
 ## Social preview and metadata
